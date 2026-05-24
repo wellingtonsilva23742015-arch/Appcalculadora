@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora Digital PRO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+    -45deg,
+    #0f172a,
+    #1e3a8a,
+    #7c3aed,
+    #06b6d4);
+
+    background-size:400% 400%;
+
+    animation:fundoAnimado 12s ease infinite;
+}
+
+/* Fundo animado */
+@keyframes fundoAnimado{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Caixa da calculadora */
+.calculadora{
+
+    width:360px;
+
+    padding:22px;
+
+    border-radius:25px;
+
+    background:rgba(0,0,0,0.25);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,0.5);
+}
+
+/* Relógio digital */
+.relogio{
+
+    text-align:center;
+
+    color:#00ffd5;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    margin-bottom:18px;
+
+    text-shadow:
+    0 0 8px #00ffd5,
+    0 0 20px #00ffd5;
+}
+
+/* Display */
+.display{
+
+    width:100%;
+
+    height:80px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:18px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    background:#111827;
+
+    color:white;
+
+    font-size:34px;
+
+    text-align:right;
+
+    box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.08);
+}
+
+/* Grade dos botões */
+.botoes{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+}
+
+/* Botões */
+button{
+
+    height:65px;
+
+    border:none;
+
+    border-radius:18px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:rgba(255,255,255,0.08);
+
+    transition:0.2s;
+
+    backdrop-filter:blur(5px);
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    background:rgba(255,255,255,0.18);
+}
+
+/* Cores */
+.operador{
+    background:#7c3aed;
+}
+
+.igual{
+    background:#06b6d4;
+    grid-column:span 2;
+}
+
+.limpar{
+    background:#ef4444;
+}
+
+.zero{
+    grid-column:span 2;
+}
+
+.porcentagem{
+    background:#f59e0b;
+}
+
+/* Rodapé */
+.rodape{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:14px;
+
+    opacity:0.8;
+
+    letter-spacing:1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+    <!-- Relógio -->
+    <div class="relogio" id="relogio">
+        00:00:00
+    </div>
+
+    <!-- Display -->
+    <input
+        type="text"
+        id="display"
+        class="display"
+        disabled
+    >
+
+    <!-- Botões -->
+    <div class="botoes">
+
+        <button class="limpar" onclick="limpar()">
+            C
+        </button>
+
+        <button onclick="apagar()">
+            ⌫
+        </button>
+
+        <button class="porcentagem" onclick="calcularPorcentagem()">
+            %
+        </button>
+
+        <button class="operador" onclick="adicionar('/')">
+            ÷
+        </button>
+
+        <button onclick="adicionar('7')">
+            7
+        </button>
+
+        <button onclick="adicionar('8')">
+            8
+        </button>
+
+        <button onclick="adicionar('9')">
+            9
+        </button>
+
+        <button class="operador" onclick="adicionar('*')">
+            ×
+        </button>
+
+        <button onclick="adicionar('4')">
+            4
+        </button>
+
+        <button onclick="adicionar('5')">
+            5
+        </button>
+
+        <button onclick="adicionar('6')">
+            6
+        </button>
+
+        <button class="operador" onclick="adicionar('-')">
+            −
+        </button>
+
+        <button onclick="adicionar('1')">
+            1
+        </button>
+
+        <button onclick="adicionar('2')">
+            2
+        </button>
+
+        <button onclick="adicionar('3')">
+            3
+        </button>
+
+        <button class="operador" onclick="adicionar('+')">
+            +
+        </button>
+
+        <button class="zero" onclick="adicionar('0')">
+            0
+        </button>
+
+        <button onclick="adicionar('.')">
+            .
+        </button>
+
+        <button class="igual" onclick="calcular()">
+            =
+        </button>
+
+    </div>
+
+    <!-- Rodapé -->
+    <div class="rodape">
+        Desenvolvido por Wellington
+    </div>
+
+</div>
+
+<script>
+
+/* Display */
+const display =
+document.getElementById("display");
+
+/* Adicionar valores */
+function adicionar(valor){
+
+    display.value += valor;
+}
+
+/* Limpar display */
+function limpar(){
+
+    display.value = "";
+}
+
+/* Apagar último número */
+function apagar(){
+
+    display.value =
+    display.value.slice(0,-1);
+}
+
+/* Calcular expressão */
+function calcular(){
+
+    try{
+
+        display.value =
+        eval(display.value);
+
+    }catch{
+
+        display.value = "Erro";
+    }
+}
+
+/* Porcentagem */
+function calcularPorcentagem(){
+
+    try{
+
+        display.value =
+        eval(display.value) / 100;
+
+    }catch{
+
+        display.value = "Erro";
+    }
+}
+
+/* Relógio Digital */
+function atualizarRelogio(){
+
+    const agora = new Date();
+
+    let horas =
+    String(agora.getHours()).padStart(2,'0');
+
+    let minutos =
+    String(agora.getMinutes()).padStart(2,'0');
+
+    let segundos =
+    String(agora.getSeconds()).padStart(2,'0');
+
+    document.getElementById("relogio")
+    .innerHTML =
+    `${horas}:${minutos}:${segundos}`;
+}
+
+/* Atualiza relógio */
+setInterval(atualizarRelogio,1000);
+
+/* Inicializa relógio */
+atualizarRelogio();
+
+</script>
+
+</body>
+</html>
